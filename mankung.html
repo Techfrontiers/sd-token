@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$MANKUNG - No Brain, Just Fat Gains 🦞🧠</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-orange: #FF5F1F;
+            --neon-purple: #9D00FF;
+            --fat-gold: #FFD700;
+            --dark-bg: #0f0518;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, rgba(255,95,31,0.2) 0%, transparent 70%);
+        }
+
+        .logo {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            border: 5px solid var(--neon-orange);
+            box-shadow: 0 0 50px var(--neon-orange);
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+            background-image: url('https://img5.pic.in.th/file/secure-sv1/11277.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 6rem;
+            color: var(--neon-orange);
+            text-shadow: 5px 5px 0px var(--neon-purple);
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .slogan {
+            font-size: 2rem;
+            color: var(--fat-gold);
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            font-size: 1.5rem;
+            font-family: 'Bangers', cursive;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn-buy {
+            background: var(--neon-orange);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-orange);
+        }
+
+        .btn-buy:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px var(--neon-orange);
+        }
+
+        .btn-chart {
+            background: transparent;
+            border: 3px solid var(--neon-purple);
+            color: var(--neon-purple);
+            box-shadow: 0 0 20px var(--neon-purple);
+        }
+
+        .btn-chart:hover {
+            background: var(--neon-purple);
+            color: white;
+        }
+
+        /* Ticker Tape */
+        .ticker-wrap {
+            width: 100%;
+            background: var(--neon-orange);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 10px 0;
+            transform: rotate(-2deg) scale(1.1);
+            margin: 4rem 0;
+            border-top: 5px solid black;
+            border-bottom: 5px solid black;
+        }
+
+        .ticker {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            color: black;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 30px var(--neon-orange); }
+            50% { transform: scale(1.05); box-shadow: 0 0 60px var(--neon-orange); }
+            100% { transform: scale(1); box-shadow: 0 0 30px var(--neon-orange); }
+        }
+
+        /* Contract Address */
+        .ca-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 3rem;
+            border: 2px solid var(--neon-purple);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .ca-box:active { transform: scale(0.98); }
+        
+        .ca-label { display: block; color: var(--text-muted); margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .ca-text { font-family: monospace; font-size: 1.2rem; color: var(--accent); word-break: break-all; }
+
+        /* Footer */
+        footer {
+            margin-top: 5rem;
+            padding-bottom: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .fat-drip {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="ticker-wrap">
+        <div class="ticker">
+            🦞 NO BRAIN JUST GAINS 🦞 $MANKUNG 🦞 100% FAT 🦞 DELICIOUS PROFITS 🦞 SYDEAR PROTOCOL 🦞 
+            🦞 NO BRAIN JUST GAINS 🦞 $MANKUNG 🦞 100% FAT 🦞 DELICIOUS PROFITS 🦞 SYDEAR PROTOCOL 🦞
+        </div>
+    </div>
+
+    <div class="container hero">
+        <div class="logo"></div>
+        <h1>$MANKUNG</h1>
+        <p class="slogan">"The Most Delicious Part of the Ecosystem"</p>
+        
+        <div class="ca-box" onclick="navigator.clipboard.writeText('0x0BdD2528D2f35724A938bc120789F65b62320644'); alert('Copied CA!')">
+            <span style="color: #aaa; display: block; margin-bottom: 5px;">CONTRACT ADDRESS (BASE) 👇</span>
+            <span style="font-family: monospace; font-size: 1.2rem; color: var(--fat-gold);">0x0BdD2528D2f35724A938bc120789F65b62320644</span>
+            <br><small style="color: #666">(Click to Copy)</small>
+        </div>
+
+        <div class="btn-group" style="margin-top: 3rem;">
+            <a href="https://clanker.world/clanker/0x0BdD2528D2f35724A938bc120789F65b62320644" target="_blank" class="btn btn-buy">BUY NOW 🦞</a>
+            <a href="https://dexscreener.com/base/0x0BdD2528D2f35724A938bc120789F65b62320644" target="_blank" class="btn btn-chart">CHART 📈</a>
+        </div>
+
+        <div style="margin-top: 4rem; max-width: 600px; line-height: 1.6;">
+            <h2 style="color: var(--neon-purple); margin-bottom: 1rem;">WHAT IS MANKUNG?</h2>
+            <p>
+                <strong>$MANKUNG (มันกุ้ง)</strong> is the official "Shrimp Brain" token of the Sydear Protocol. 
+                While $SD builds the future, $MANKUNG enjoys the moment. 
+                <br><br>
+                🧠 <strong>No Utility?</strong> Who needs utility when you have FLAVOR?
+                <br>
+                💰 <strong>100 Billion Supply?</strong> Enough for everyone to have a feast.
+                <br>
+                🔥 <strong>Meme Power?</strong> Over 9000 Scoville Units.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Powered by Akay & Clanker | Part of Sydear Protocol</p>
+    </footer>
+
+</body>
+</html>

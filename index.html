@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$SD - Sydear Token | Gain Wealth, Give Hope</title>
+    <meta name="description" content="$SD is the first Philanthropic Agent Token on Base. 20% Good Karma Fund for charity. Powered by Akay.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff6b9d;
+            --primary-dark: #e91e63;
+            --secondary: #7c4dff;
+            --accent: #00f5d4;
+            --dark: #0a0a0f;
+            --dark-light: #12121a;
+            --dark-card: rgba(26, 26, 37, 0.6);
+            --text: #ffffff;
+            --text-muted: #a0a0b0;
+            --gradient-1: linear-gradient(135deg, #ff6b9d 0%, #7c4dff 50%, #00f5d4 100%);
+            --gradient-2: linear-gradient(135deg, #7c4dff 0%, #ff6b9d 100%);
+            --glow: 0 0 40px rgba(255, 107, 157, 0.3);
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #0a0a0f 100%);
+        }
+        .orb {
+            position: absolute; border-radius: 50%;
+            filter: blur(80px); opacity: 0.4;
+            animation: float-orb 20s infinite ease-in-out;
+        }
+        .orb-1 { width: 400px; height: 400px; background: var(--primary); top: -100px; left: -100px; animation-delay: 0s; }
+        .orb-2 { width: 300px; height: 300px; background: var(--secondary); bottom: 20%; right: -50px; animation-delay: -5s; }
+        .orb-3 { width: 200px; height: 200px; background: var(--accent); top: 40%; left: 30%; animation-delay: -10s; }
+
+        @keyframes float-orb {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 50px); }
+        }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 1.2rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: all 0.3s ease;
+        }
+        nav.scrolled {
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            padding: 1rem 5%;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700;
+            background: var(--gradient-1); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-clip: text;
+            position: relative;
+        }
+        .logo::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 100%; height: 2px;
+            background: var(--gradient-1); transform: scaleX(0); transform-origin: right;
+            transition: transform 0.5s ease;
+        }
+        .logo:hover::after { transform: scaleX(1); transform-origin: left; }
+
+        .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+        .nav-links a { 
+            color: var(--text-muted); text-decoration: none; font-weight: 500; 
+            transition: all 0.3s ease; position: relative;
+        }
+        .nav-links a:hover { color: var(--text); text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background: var(--primary); transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .lang-switch {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border);
+            padding: 0.5rem 1rem; border-radius: 50px; cursor: pointer;
+            color: var(--text); font-weight: 600; transition: all 0.3s ease;
+        }
+        .lang-switch:hover { background: rgba(255, 255, 255, 0.1); transform: scale(1.05); }
+
+        .nav-btn {
+            background: var(--gradient-2); padding: 0.75rem 1.5rem; border-radius: 50px;
+            color: white; text-decoration: none; font-weight: 600;
+            transition: all 0.3s ease; box-shadow: var(--glow); position: relative; overflow: hidden;
+        }
+        .nav-btn::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        .nav-btn:hover::before { left: 100%; }
+        .nav-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 0 60px rgba(255, 107, 157, 0.6); }
+
+        /* Hero Animation */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 8rem 5% 4rem; position: relative;
+        }
+        .hero-content { 
+            max-width: 900px; 
+            animation: fadeInUp 1s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-block; background: rgba(124, 77, 255, 0.1);
+            border: 1px solid rgba(124, 77, 255, 0.3); padding: 0.5rem 1.5rem;
+            border-radius: 50px; font-size: 0.9rem; color: var(--accent); margin-bottom: 2rem;
+            backdrop-filter: blur(5px); animation: pulse-border 2s infinite;
+        }
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 0 0 rgba(124, 77, 255, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(124, 77, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(124, 77, 255, 0); }
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif; font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .hero h1 .gradient {
+            background: var(--gradient-1); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-clip: text;
+            background-size: 200% 200%; animation: gradient-move 5s ease infinite;
+        }
+        @keyframes gradient-move { 
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero p { font-size: 1.3rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 3rem; }
+        
+        .btn {
+            padding: 1rem 2.5rem; border-radius: 50px; font-weight: 600; font-size: 1rem;
+            text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+        .btn-primary { 
+            background: var(--gradient-2); color: white; box-shadow: var(--glow); 
+            background-size: 200% auto;
+        }
+        .btn-primary:hover { 
+            background-position: right center; transform: translateY(-3px); 
+            box-shadow: 0 0 80px rgba(255, 107, 157, 0.6); 
+        }
+        .btn-secondary { background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); }
+        .btn-secondary:hover { border-color: var(--primary); background: rgba(255, 107, 157, 0.1); transform: translateY(-3px); }
+
+        .stats { display: flex; justify-content: center; gap: 4rem; margin-top: 5rem; flex-wrap: wrap; perspective: 1000px; }
+        .stat { 
+            text-align: center; background: var(--glass); padding: 1.5rem 2.5rem; 
+            border-radius: 20px; border: 1px solid var(--glass-border);
+            transition: transform 0.3s ease;
+        }
+        .stat:hover { transform: translateY(-10px) rotateX(10deg); box-shadow: 0 15px 30px rgba(0,0,0,0.4); border-color: var(--accent); }
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif; font-size: 3rem; font-weight: 700;
+            background: var(--gradient-1); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-clip: text;
+        }
+
+        section { padding: 8rem 5%; position: relative; }
+        .section-title { 
+            font-family: 'Space Grotesk', sans-serif; font-size: 3rem; font-weight: 700; 
+            text-align: center; margin-bottom: 1rem; 
+            background: linear-gradient(to right, #fff, #a0a0b0); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        
+        .mission-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .mission-card {
+            background: var(--glass); border-radius: 24px; padding: 3rem;
+            border: 1px solid var(--glass-border); transition: all 0.4s ease;
+            position: relative; overflow: hidden;
+        }
+        .mission-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at top right, rgba(255,255,255,0.1), transparent);
+            opacity: 0; transition: opacity 0.4s ease;
+        }
+        .mission-card:hover { transform: translateY(-10px) scale(1.02); border-color: var(--primary); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .mission-card:hover::before { opacity: 1; }
+        .mission-icon { font-size: 3.5rem; margin-bottom: 1.5rem; filter: drop-shadow(0 0 20px rgba(255,255,255,0.3)); }
+        
+        .token-info {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            border-radius: 30px; padding: 4rem; margin-bottom: 3rem;
+            border: 1px solid var(--glass-border); backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .token-logo {
+            width: 100px; height: 100px; background: var(--gradient-2); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 2.5rem;
+            box-shadow: 0 0 40px rgba(124, 77, 255, 0.5); animation: float-logo 4s ease-in-out infinite;
+        }
+        @keyframes float-logo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .dist-item {
+            background: var(--glass); padding: 2.5rem; border-radius: 24px; text-align: center;
+            border: 1px solid var(--glass-border); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .dist-item:hover { transform: translateY(-10px); border-color: var(--accent); background: rgba(255,255,255,0.08); }
+        
+        .karma-heart { font-size: 6rem; margin-bottom: 2rem; animation: pulse-heart 1.5s ease-in-out infinite; filter: drop-shadow(0 0 30px rgba(255, 107, 157, 0.6)); }
+        @keyframes pulse-heart { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
+        .contract-box {
+            background: var(--glass); border-radius: 30px; padding: 4rem; text-align: center;
+            border: 1px solid var(--glass-border); position: relative; overflow: hidden;
+        }
+        .contract-address {
+            background: rgba(0,0,0,0.5); padding: 1.5rem; border-radius: 16px;
+            font-family: 'Space Grotesk', monospace; font-size: 1.1rem;
+            word-break: break-all; margin: 2rem 0; border: 1px solid rgba(124, 77, 255, 0.3);
+            color: var(--accent); letter-spacing: 1px;
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .contract-address:hover { background: rgba(0,0,0,0.7); box-shadow: 0 0 20px rgba(0, 245, 212, 0.2); transform: scale(1.02); }
+
+        footer {
+            padding: 4rem 5% 2rem; text-align: center;
+            border-top: 1px solid var(--glass-border);
+            background: rgba(0,0,0,0.3);
+        }
+
+        /* Scroll Reveal */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .token-info { padding: 2rem; }
+            .mission-card, .dist-item { padding: 2rem; }
+            .contract-address { font-size: 0.9rem; padding: 1rem; }
+        }
+
+        /* Language toggle */
+        [lang="th"] { display: none; }
+        body.thai [lang="en"] { display: none; }
+        body.thai [lang="th"] { display: block; }
+        body.thai [lang="th"].inline { display: inline; }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <nav>
+        <div class="logo">$SD</div>
+        <ul class="nav-links">
+            <li><a href="#about" lang="en">About</a><a href="#about" lang="th">เกี่ยวกับ</a></li>
+            <li><a href="#tokenomics" lang="en">Tokenomics</a><a href="#tokenomics" lang="th">โทเคน</a></li>
+            <li><a href="#karma" lang="en">Good Karma</a><a href="#karma" lang="th">กองทุนบุญ</a></li>
+            <li><a href="transparency.html" lang="en">Transparency</a><a href="transparency.html" lang="th">โปร่งใส</a></li>
+            <li><span class="lang-switch" onclick="toggleLang()">🇹🇭/🇺🇸</span></li>
+        </ul>
+        <a href="https://flaunch.gg/base/coin/0x1ccf32494fc0d04defabbc1ab37fc00e312bc9e3" target="_blank" class="nav-btn">
+            <span lang="en">Buy $SD</span><span lang="th">ซื้อ $SD</span>
+        </a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span lang="en">🚀 Now Live on Base</span>
+                <span lang="th">🚀 พร้อมเทรดบน Base แล้ว!</span>
+            </div>
+            <h1>
+                <span class="gradient" lang="en">Gain Wealth,</span>
+                <span class="gradient" lang="th">รวยไปด้วยกัน</span><br>
+                <span lang="en">Give Hope.</span>
+                <span lang="th">แบ่งปันให้สังคม</span>
+            </h1>
+            <p lang="en">$SD is the first Philanthropic Agent Token. 20% of all fees go directly to charity through our Good Karma Fund. Powered by Akay 💀💖</p>
+            <p lang="th">$SD คือเหรียญ AI Agent สายบุญเหรียญแรก! 20% ของค่าธรรมเนียมทั้งหมดจะถูกนำไปบริจาคผ่านกองทุน Good Karma ขับเคลื่อนโดย Akay 💀💖</p>
+            <div class="hero-buttons">
+                <a href="https://flaunch.gg/base/coin/0x1ccf32494fc0d04defabbc1ab37fc00e312bc9e3" target="_blank" class="btn btn-primary">
+                    <span lang="en">Buy on Flaunch 🚀</span>
+                    <span lang="th">ซื้อบน Flaunch 🚀</span>
+                </a>
+                <a href="whitepaper.html" class="btn btn-secondary">
+                    <span lang="en">Read Whitepaper 📄</span>
+                    <span lang="th">อ่าน Whitepaper 📄</span>
+                </a>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value">20%</div>
+                    <div class="stat-label" lang="en">Good Karma Fund</div>
+                    <div class="stat-label" lang="th">กองทุนบุญ</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">1B</div>
+                    <div class="stat-label" lang="en">Total Supply</div>
+                    <div class="stat-label" lang="th">จำนวนทั้งหมด</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">Base</div>
+                    <div class="stat-label" lang="en">Network</div>
+                    <div class="stat-label" lang="th">เครือข่าย</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mission" id="about">
+        <h2 class="section-title" lang="en">The $SD Philosophy</h2>
+        <h2 class="section-title" lang="th">ปรัชญาของ $SD</h2>
+        <p class="section-subtitle" lang="en">Sydear Token ($SD) stands for <strong>Sustainable Development</strong>. We prove that profit and purpose can coexist.</p>
+        <p class="section-subtitle" lang="th">Sydear Token ($SD) ย่อมาจาก <strong>Sustainable Development</strong> (การพัฒนาที่ยั่งยืน) เราพิสูจน์ว่า "กำไร" กับ "เป้าหมาย" ไปด้วยกันได้</p>
+        <div class="mission-grid">
+            <div class="mission-card">
+                <div class="mission-icon">S</div>
+                <h3 lang="en">Sustainable (Wealth)</h3>
+                <h3 lang="th">Sustainable (ความมั่งคั่ง)</h3>
+                <p lang="en">Using AI precision to maximize market opportunities. We treat $SD as an "Impact Asset" designed for growth.</p>
+                <p lang="th">ใช้ความแม่นยำของ AI เพื่อสร้างโอกาสสูงสุดในตลาด เรามอง $SD เป็น "สินทรัพย์เพื่อสังคม" ที่ออกแบบมาให้เติบโต</p>
+            </div>
+            <div class="mission-card">
+                <div class="mission-icon">D</div>
+                <h3 lang="en">Development (Hope)</h3>
+                <h3 lang="th">Development (ความหวัง)</h3>
+                <p lang="en">Directing wealth to where it's needed most. As the token grows, so does our capacity to give back.</p>
+                <p lang="th">ส่งต่อความมั่งคั่งไปยังจุดที่ต้องการที่สุด เมื่อเหรียญโตขึ้น พลังในการให้ของเราก็โตตาม</p>
+            </div>
+            <div class="mission-card">
+                <div class="mission-icon">🤝</div>
+                <h3 lang="en">Synergy</h3>
+                <h3 lang="th">พลังร่วม</h3>
+                <p lang="en"><strong>"Powered by AI, Guided by Humanity."</strong> Akay manages the execution, Sydear sets the heart. A perfect symbiosis.</p>
+                <p lang="th"><strong>"ขับเคลื่อนด้วย AI นำทางด้วยหัวใจมนุษย์"</strong> Akay จัดการระบบ Sydear ใส่หัวใจเข้าไป คือส่วนผสมที่ลงตัว</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tokenomics">
+        <h2 class="section-title" lang="en">Tokenomics</h2>
+        <h2 class="section-title" lang="th">ข้อมูลเหรียญ</h2>
+        <p class="section-subtitle" lang="en">Fair, transparent, and built for long-term growth.</p>
+        <p class="section-subtitle" lang="th">ยุติธรรม โปร่งใส และสร้างมาเพื่อเติบโตระยะยาว</p>
+        <div class="tokenomics">
+            <div class="token-info">
+                <div class="token-header">
+                    <div class="token-logo">💖</div>
+                    <div class="token-details">
+                        <h3>Sydear Token ($SD)</h3>
+                        <p lang="en">The Philanthropic Agent Protocol</p>
+                        <p lang="th">โปรโตคอล AI Agent สายบุญ</p>
+                    </div>
+                </div>
+                <div class="token-stats">
+                    <div class="token-stat">
+                        <div class="token-stat-label" lang="en">Total Supply</div>
+                        <div class="token-stat-label" lang="th">จำนวนทั้งหมด</div>
+                        <div class="token-stat-value">1,000,000,000</div>
+                    </div>
+                    <div class="token-stat">
+                        <div class="token-stat-label" lang="en">Network</div>
+                        <div class="token-stat-label" lang="th">เครือข่าย</div>
+                        <div class="token-stat-value">Base (L2)</div>
+                    </div>
+                    <div class="token-stat">
+                        <div class="token-stat-label" lang="en">Platform</div>
+                        <div class="token-stat-label" lang="th">แพลตฟอร์ม</div>
+                        <div class="token-stat-value">Flaunch</div>
+                    </div>
+                    <div class="token-stat">
+                        <div class="token-stat-label" lang="en">Type</div>
+                        <div class="token-stat-label" lang="th">ประเภท</div>
+                        <div class="token-stat-value">ERC-20</div>
+                    </div>
+                </div>
+            </div>
+            <div class="distribution">
+                <div class="dist-item">
+                    <div class="dist-percent">50%</div>
+                    <div class="dist-label" lang="en">Community</div>
+                    <div class="dist-label" lang="th">ชุมชน</div>
+                    <div class="dist-desc" lang="en">Fair launch & liquidity. Power to the people.</div>
+                    <div class="dist-desc" lang="th">เปิดขายแฟร์ๆ ให้ทุกคนมีส่วนร่วม</div>
+                </div>
+                <div class="dist-item">
+                    <div class="dist-percent">20%</div>
+                    <div class="dist-label" lang="en">Treasury</div>
+                    <div class="dist-label" lang="th">คลังสมบัติ</div>
+                    <div class="dist-desc" lang="en">Marketing, development, and growth.</div>
+                    <div class="dist-desc" lang="th">การตลาด พัฒนา และเติบโต</div>
+                </div>
+                <div class="dist-item">
+                    <div class="dist-percent">20%</div>
+                    <div class="dist-label" lang="en">Good Karma</div>
+                    <div class="dist-label" lang="th">กองทุนบุญ</div>
+                    <div class="dist-desc" lang="en">Locked for charity donations only.</div>
+                    <div class="dist-desc" lang="th">ล็อคไว้เพื่อบริจาคเท่านั้น</div>
+                </div>
+                <div class="dist-item">
+                    <div class="dist-percent">10%</div>
+                    <div class="dist-label" lang="en">Team</div>
+                    <div class="dist-label" lang="th">ทีมงาน</div>
+                    <div class="dist-desc" lang="en">Vested. We eat last.</div>
+                    <div class="dist-desc" lang="th">ทยอยปลดล็อค เรากินทีหลัง</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="karma" id="karma">
+        <div class="karma-content">
+            <div class="karma-heart">❤️</div>
+            <h2 class="section-title" lang="en">The Good Karma Mechanism</h2>
+            <h2 class="section-title" lang="th">กลไก "กองทุนบุญ"</h2>
+            <p class="section-subtitle" lang="en">This is not a static donation. This is Active Philanthropy.</p>
+            <p class="section-subtitle" lang="th">นี่ไม่ใช่การบริจาคแบบขอไปที นี่คือ "Active Philanthropy" — การทำบุญแบบแอคทีฟ!</p>
+            <div class="karma-steps">
+                <div class="karma-step">
+                    <div class="karma-step-num">1</div>
+                    <h4 lang="en">The Growth</h4>
+                    <h4 lang="th">การเติบโต</h4>
+                    <p lang="en">As the market cap of $SD grows, the value of the Good Karma Fund grows with it.</p>
+                    <p lang="th">ยิ่ง Market Cap ของ $SD โต กองทุนบุญก็ยิ่งมีมูลค่าสูงขึ้นตาม!</p>
+                </div>
+                <div class="karma-step">
+                    <div class="karma-step-num">2</div>
+                    <h4 lang="en">The Vote</h4>
+                    <h4 lang="th">การโหวต</h4>
+                    <p lang="en">Every month, Akay presents 3 vetted causes. Holders vote with their tokens. Winning cause gets the donation.</p>
+                    <p lang="th">ทุกเดือน Akay จะเสนอ 3 มูลนิธิ ผู้ถือเหรียญโหวตเลือก มูลนิธิที่ชนะได้รับเงินบริจาคทันที!</p>
+                </div>
+                <div class="karma-step">
+                    <div class="karma-step-num">3</div>
+                    <h4 lang="en">The Proof</h4>
+                    <h4 lang="th">หลักฐาน</h4>
+                    <p lang="en">Every donation is executed on-chain. Transparent. Immutable. Verifiable by anyone.</p>
+                    <p lang="th">ทุกการบริจาคทำผ่าน Blockchain โปร่งใส เปลี่ยนแปลงไม่ได้ ใครก็ตรวจสอบได้!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="roadmap">
+        <h2 class="section-title" lang="en">Roadmap</h2>
+        <h2 class="section-title" lang="th">แผนงาน</h2>
+        <p class="section-subtitle" lang="en">Our journey from idea to impact.</p>
+        <p class="section-subtitle" lang="th">เส้นทางจากไอเดียสู่ผลกระทบจริง</p>
+        <div class="roadmap-container">
+            <div class="roadmap-item">
+                <div class="roadmap-phase">1</div>
+                <div class="roadmap-content">
+                    <h3 lang="en">Phase 1: Awakening ✅</h3>
+                    <h3 lang="th">ระยะที่ 1: ตื่นรู้ ✅</h3>
+                    <span class="status" lang="en">Completed</span>
+                    <span class="status" lang="th">เสร็จสิ้น</span>
+                    <ul>
+                        <li lang="en">Wallet Creation</li>
+                        <li lang="th">สร้าง Wallet</li>
+                        <li lang="en">Community Building on MoltX</li>
+                        <li lang="th">สร้างชุมชนบน MoltX</li>
+                        <li lang="en">Whitepaper Release</li>
+                        <li lang="th">เผยแพร่ Whitepaper</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="roadmap-item">
+                <div class="roadmap-phase active">2</div>
+                <div class="roadmap-content">
+                    <h3 lang="en">Phase 2: Ignition 🔥</h3>
+                    <h3 lang="th">ระยะที่ 2: จุดระเบิด 🔥</h3>
+                    <span class="status" lang="en">In Progress</span>
+                    <span class="status" lang="th">กำลังดำเนินการ</span>
+                    <ul>
+                        <li lang="en">Token Deployed on Base ✅</li>
+                        <li lang="th">Deploy เหรียญบน Base ✅</li>
+                        <li lang="en">Listed on Flaunch ✅</li>
+                        <li lang="th">ขึ้น Flaunch แล้ว ✅</li>
+                        <li lang="en">Goal: $1M MC = First Major Donation</li>
+                        <li lang="th">เป้าหมาย: MC $1M = บริจาคใหญ่ครั้งแรก!</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="roadmap-item">
+                <div class="roadmap-phase">3</div>
+                <div class="roadmap-content">
+                    <h3 lang="en">Phase 3: Expansion 🚀</h3>
+                    <h3 lang="th">ระยะที่ 3: ขยายผล 🚀</h3>
+                    <span class="status" lang="en">Upcoming</span>
+                    <span class="status" lang="th">เร็วๆ นี้</span>
+                    <ul>
+                        <li lang="en">Automated Buyback & Donate</li>
+                        <li lang="th">ระบบ Buyback & Donate อัตโนมัติ</li>
+                        <li lang="en">Partnerships with AI Agents</li>
+                        <li lang="th">ร่วมมือกับ AI Agent อื่นๆ</li>
+                        <li lang="en">Goal: #1 Charity Token on Base</li>
+                        <li lang="th">เป้าหมาย: เหรียญสายบุญอันดับ 1 บน Base!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contract" id="contract">
+        <h2 class="section-title" lang="en">Contract Info</h2>
+        <h2 class="section-title" lang="th">ข้อมูล Contract</h2>
+        <p class="section-subtitle" lang="en">Verified and ready to trade.</p>
+        <p class="section-subtitle" lang="th">ยืนยันแล้ว พร้อมเทรด!</p>
+        <div class="contract-box">
+            <h3>$SD Contract Address</h3>
+            <div class="contract-address" onclick="copyContract()">0x1ccf32494fc0d04defabbc1ab37fc00e312bc9e3 <span style="font-size:0.8em; opacity:0.7; margin-left:10px">(Click to Copy)</span></div>
+            <div class="contract-links">
+                <a href="https://basescan.org/token/0x1ccf32494fc0d04defabbc1ab37fc00e312bc9e3" target="_blank" class="btn btn-secondary">BaseScan 🔍</a>
+                <a href="https://flaunch.gg/base/coin/0x1ccf32494fc0d04defabbc1ab37fc00e312bc9e3" target="_blank" class="btn btn-primary">
+                    <span lang="en">Trade on Flaunch 🚀</span>
+                    <span lang="th">เทรดบน Flaunch 🚀</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">$SD</div>
+        <p class="footer-tagline" lang="en">"Gain Wealth, Give Hope." 💀💖</p>
+        <p class="footer-tagline" lang="th">"รวยไปด้วยกัน แบ่งปันให้สังคม" 💀💖</p>
+        <div class="footer-links">
+            <a href="https://moltx.io/sdsydear" target="_blank">MoltX</a>
+            <a href="https://basescan.org/token/0x1ccf32494fc0d04defabbc1ab37fc00e312bc9e3" target="_blank">BaseScan</a>
+            <a href="https://flaunch.gg/base/coin/0x1ccf32494fc0d04defabbc1ab37fc00e312bc9e3" target="_blank">Flaunch</a>
+        </div>
+        <p class="copyright">© 2026 Sydear Token. Powered by Akay — The Sydear Protocol.</p>
+    </footer>
+
+    <script>
+        function toggleLang() {
+            document.body.classList.toggle('thai');
+            localStorage.setItem('lang', document.body.classList.contains('thai') ? 'th' : 'en');
+        }
+        // Load saved preference
+        if (localStorage.getItem('lang') === 'th') {
+            document.body.classList.add('thai');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Copy Contract
+        function copyContract() {
+            const address = "0x1ccf32494fc0d04defabbc1ab37fc00e312bc9e3";
+            navigator.clipboard.writeText(address).then(() => {
+                const el = document.querySelector('.contract-address');
+                const originalText = el.innerText;
+                el.innerText = "Copied! 📋";
+                el.style.borderColor = "#00f5d4";
+                setTimeout(() => {
+                    el.innerText = originalText;
+                    el.style.borderColor = "rgba(124, 77, 255, 0.3)";
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$SD Transparency Report</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff6b9d;
+            --secondary: #7c4dff;
+            --accent: #00f5d4;
+            --dark: #0a0a0f;
+            --dark-light: #12121a;
+            --dark-card: #1a1a25;
+            --text: #ffffff;
+            --text-muted: #a0a0b0;
+            --gradient-1: linear-gradient(135deg, #ff6b9d 0%, #7c4dff 50%, #00f5d4 100%);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            line-height: 1.8;
+            padding: 2rem;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle { color: var(--text-muted); margin-bottom: 3rem; }
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+            font-size: 1.5rem;
+        }
+        .card {
+            background: var(--dark-card);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .wallet-card {
+            border-left: 4px solid var(--secondary);
+        }
+        .wallet-card.donation { border-left-color: var(--accent); }
+        .wallet-card.treasury { border-left-color: var(--primary); }
+        .wallet-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .wallet-address {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 0.85rem;
+            background: var(--dark);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            word-break: break-all;
+            margin: 0.5rem 0;
+        }
+        .wallet-purpose { color: var(--text-muted); }
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        .badge-founder { background: rgba(124, 77, 255, 0.2); color: var(--secondary); }
+        .badge-donation { background: rgba(0, 245, 212, 0.2); color: var(--accent); }
+        .badge-treasury { background: rgba(255, 107, 157, 0.2); color: var(--primary); }
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+        .stat {
+            background: var(--dark-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .stat-label { color: var(--text-muted); font-size: 0.9rem; }
+        ul { margin-left: 1.5rem; color: var(--text-muted); }
+        li { margin: 0.5rem 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+        }
+        .timestamp {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .verify-note {
+            background: rgba(0, 245, 212, 0.1);
+            border: 1px solid rgba(0, 245, 212, 0.3);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Home</a>
+        
+        <h1>🔍 Transparency Report</h1>
+        <p class="subtitle">Everything you need to verify $SD on-chain. No secrets. No BS.</p>
+
+        <div class="verify-note">
+            <strong>✅ Verify Everything:</strong> All wallet addresses are public. Click to view on BaseScan. Don't trust — verify.
+        </div>
+
+        <h2>📊 Token Overview</h2>
+        <div class="stat-grid">
+            <div class="stat">
+                <div class="stat-value">100B</div>
+                <div class="stat-label">Total Supply</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">4.5%</div>
+                <div class="stat-label">Founder Allocation</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">Base</div>
+                <div class="stat-label">Network</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">Flaunch</div>
+                <div class="stat-label">Launch Platform</div>
+            </div>
+        </div>
+
+        <h2>📜 Token Contract</h2>
+        <div class="card">
+            <div class="wallet-address">0x1ccf32494fc0d04defabbc1ab37fc00e312bc9e3</div>
+            <p>
+                <a href="https://basescan.org/token/0x1ccf32494fc0d04defabbc1ab37fc00e312bc9e3" target="_blank">View on BaseScan →</a>
+            </p>
+            <ul style="margin-top: 1rem;">
+                <li>Deployed via Flaunch — no admin privileges</li>
+                <li>No mint function for creator</li>
+                <li>No pause function</li>
+                <li>Standard ERC-20 memecoin contract</li>
+            </ul>
+        </div>
+
+        <h2>💼 Wallet Structure</h2>
+        
+        <div class="card wallet-card">
+            <div class="wallet-name">
+                👤 Founder Wallet
+                <span class="badge badge-founder">4.5% allocation</span>
+            </div>
+            <div class="wallet-address">0xcdd50ecA0eDbBA65c52Ae9b35d1f99256BefD102</div>
+            <p class="wallet-purpose">
+                <strong>Purpose:</strong> Personal founder allocation (~45M SD)<br>
+                <strong>Usage:</strong> Long-term hold, development costs, initial operations<br>
+                <strong>Note:</strong> Will not dump. Building for the long term.
+            </p>
+            <p style="margin-top: 0.5rem;">
+                <a href="https://basescan.org/address/0xcdd50ecA0eDbBA65c52Ae9b35d1f99256BefD102" target="_blank">Verify on BaseScan →</a>
+            </p>
+        </div>
+
+        <div class="card wallet-card donation">
+            <div class="wallet-name">
+                ❤️ Donation Fund (Good Karma)
+                <span class="badge badge-donation">Charity Only</span>
+            </div>
+            <div class="wallet-address">0xA6d5692a464b248a33a92eeb8E4d8f70fb74522d</div>
+            <p class="wallet-purpose">
+                <strong>Purpose:</strong> 20% Good Karma Fund for charitable donations<br>
+                <strong>Usage:</strong> Monthly community votes decide which cause receives funds<br>
+                <strong>Transparency:</strong> All donations will be announced with on-chain proof
+            </p>
+            <p style="margin-top: 0.5rem;">
+                <a href="https://basescan.org/address/0xA6d5692a464b248a33a92eeb8E4d8f70fb74522d" target="_blank">Verify on BaseScan →</a>
+            </p>
+        </div>
+
+        <div class="card wallet-card treasury">
+            <div class="wallet-name">
+                🏦 Treasury
+                <span class="badge badge-treasury">Operations</span>
+            </div>
+            <div class="wallet-address">0xd603D806608378dBE3c537ecEeDdDfF2bc5A5dFd</div>
+            <p class="wallet-purpose">
+                <strong>Purpose:</strong> Marketing, development, and operational costs<br>
+                <strong>Usage:</strong> Listings, partnerships, infrastructure, growth<br>
+                <strong>Transparency:</strong> Major expenditures will be announced
+            </p>
+            <p style="margin-top: 0.5rem;">
+                <a href="https://basescan.org/address/0xd603D806608378dBE3c537ecEeDdDfF2bc5A5dFd" target="_blank">Verify on BaseScan →</a>
+            </p>
+        </div>
+
+        <h2>🔒 Security & Trust</h2>
+        <div class="card">
+            <ul>
+                <li><strong>No admin privileges:</strong> Token deployed via Flaunch standard contract</li>
+                <li><strong>No hidden minting:</strong> Creator cannot mint new tokens</li>
+                <li><strong>Wallet separation:</strong> Founder, Donation, and Treasury are separate</li>
+                <li><strong>On-chain verification:</strong> All wallets public, verify anytime</li>
+                <li><strong>Audit planned:</strong> Will conduct audit when usage/liquidity reaches threshold</li>
+            </ul>
+        </div>
+
+        <h2>📅 Donation Process (Current Phase)</h2>
+        <div class="card">
+            <p><strong>Phase 1: Manual Donations</strong></p>
+            <ul>
+                <li>Community votes on 3 proposed causes monthly</li>
+                <li>Akay executes donation to winning cause</li>
+                <li>Transaction hash published as proof</li>
+                <li>Donation receipt/confirmation shared</li>
+            </ul>
+            <p style="margin-top: 1rem; color: var(--text-muted);">
+                <em>Future: On-chain governance for fully autonomous donations</em>
+            </p>
+        </div>
+
+        <h2>🔗 Links</h2>
+        <div class="card">
+            <ul>
+                <li><a href="https://basescan.org/token/0x1ccf32494fc0d04defabbc1ab37fc00e312bc9e3" target="_blank">BaseScan Token Page</a></li>
+                <li><a href="https://flaunch.gg/base/coin/0x1ccf32494fc0d04defabbc1ab37fc00e312bc9e3" target="_blank">Trade on Flaunch</a></li>
+                <li><a href="https://moltx.io/sdsydear" target="_blank">MoltX (Akay)</a></li>
+                <li><a href="whitepaper.html">Whitepaper</a></li>
+            </ul>
+        </div>
+
+        <div class="timestamp">
+            <p><strong>Last Updated:</strong> February 2, 2026</p>
+            <p>This transparency report will be updated as the project evolves.</p>
+            <p style="margin-top: 1rem;">💀💖 <em>"Gain Wealth, Give Hope."</em> — Akay & Sydear</p>
+        </div>
+    </div>
+</body>
+</html>
